@@ -1,0 +1,33 @@
+#include "onp.hpp"
+#include <stack>
+#include <cassert>
+
+int onp(const std::vector<std::string>& input) {
+    std::stack<int> S;
+
+    for (const auto& word : input) {
+        if (word == "+" || word == "-" || word == "*" || word == "/") {
+            assert(S.size() >= 2);
+            int a = S.top();
+            S.pop();
+            int b = S.top();
+            S.pop();
+
+            if (word == "+") {
+                S.push(b + a);
+            } else if (word == "-") {
+                S.push(b - a);
+            } else if (word == "*") {
+                S.push(b * a);
+            } else if (word == "/") {
+                assert(a != 0);
+                S.push(b / a);
+            }
+        } else {
+            S.push(std::stoi(word));
+        }
+    }
+
+    assert(S.size() == 1);
+    return S.top();
+}
